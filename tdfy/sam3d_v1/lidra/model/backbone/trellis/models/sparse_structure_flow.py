@@ -2,7 +2,7 @@ from typing import *
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-import numpy as np
+import math
 from ..modules.utils import convert_module_to_f16, convert_module_to_f32
 from collections import namedtuple
 from ..modules.utils import FP16_TYPE
@@ -48,7 +48,7 @@ class TimestepEmbedder(nn.Module):
         # https://github.com/openai/glide-text2im/blob/main/glide_text2im/nn.py
         half = dim // 2
         freqs = torch.exp(
-            -np.log(max_period)
+            -math.log(max_period)
             * torch.arange(start=0, end=half, dtype=torch.float32)
             / half
         ).to(device=t.device)
